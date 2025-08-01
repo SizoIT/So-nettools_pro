@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Scanner</h2>
+<form method="post" class="mb-3">
+<input name="ip_base" placeholder="192.168.0" class="form-control mb-2" required>
+<button class="btn btn-success">Scan</button>
+</form>
+{% if live_hosts %}
+<ul class="list-group">{% for ip in live_hosts %}
+<li class="list-group-item">{{ip}}</li>{% endfor %}</ul>
+<button onclick="copyText('{{live_hosts}}')" class="btn btn-outline-secondary mt-2">Copy IPs</button>
+{% endif %}
+{% endblock %}

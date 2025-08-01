@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Subnetting Calculator</h2>
+<form method="post" class="mb-3">
+<input name="network" placeholder="192.168.0.0/24" class="form-control mb-2" required>
+<input name="num_subnets" type="number" placeholder="Number of subnets" class="form-control mb-2" required>
+<button class="btn btn-success">Calculate</button>
+</form>
+{% if results %}
+<table class="table table-striped"><tr><th>Subnet</th><th>Mask</th><th>Broadcast</th><th>Usable Hosts</th></tr>
+{% for r in results %}<tr>
+<td>{{r.Subnet}}</td><td>{{r.Mask}}</td><td>{{r.Broadcast}}</td><td>{{r['Usable Hosts']}}</td></tr>{% endfor %}
+</table>
+<button onclick="copyText('{{results}}')" class="btn btn-outline-secondary">Copy Results</button>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Dashboard</h2>
+<h5>Subnetting History</h5>
+<ul>{% for h in subnet_history %}
+<li>{{h.network}} → {{h.num_subnets}} subnets</li>{% endfor %}</ul>
+<h5>Scan History</h5>
+<ul>{% for s in scan_history %}
+<li>{{s.ip_base}}.* → {{s.found}} found</li>{% endfor %}</ul>
+{% endblock %}
